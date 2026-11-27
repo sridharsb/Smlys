@@ -446,77 +446,58 @@ body {
 /* General Instructions cards - make them square button-like */
 .general-instructions-columns {
     justify-content: center !important;
-    max-width: 350px !important;
-    margin: 0 auto !important;
+    max-width: 420px !important;
+    margin: 0 auto 20px !important;
     gap: 15px !important;
     padding: 1% !important;
 }
 
 .general-instructions-columns .column {
-    max-width: 150px !important;
-    flex: 0 0 150px !important;
-    width: 150px !important;
+    width: 100% !important;
+    max-width: 420px !important;
     padding: 0 !important;
-    margin: 0 !important;
-}
-
-.general-instructions-columns a {
-    display: block !important;
-    width: 150px !important;
-    height: 150px !important;
-    text-decoration: none !important;
+    margin: 0 auto !important;
 }
 
 .general-instructions-card {
-    width: 150px !important;
-    height: 150px !important;
-    min-width: 150px !important;
-    min-height: 150px !important;
-    max-width: 150px !important;
-    max-height: 150px !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    min-height: auto !important;
+    height: auto !important;
     margin: 0 auto !important;
     display: flex !important;
-    align-items: center !important;
+    align-items: stretch !important;
     justify-content: center !important;
-    border-radius: 10px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
     transition: all 0.3s ease !important;
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: auto !important;
     padding: 0 !important;
     overflow: hidden !important;
 }
 
 .general-instructions-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2) !important;
+    transform: translateY(-4px) !important;
 }
 
 .general-instructions-card .card-image {
     display: none !important;
-    height: 0 !important;
-    width: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
 }
 
 .general-instructions-card .card-content {
-    padding: 10px !important;
-    min-height: 150px !important;
-    height: 150px !important;
-    width: 150px !important;
-    max-height: 150px !important;
+    padding: 18px !important;
+    min-height: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    max-height: none !important;
     display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     flex-direction: column !important;
+    gap: 12px !important;
 }
 
 .general-instructions-card .media {
     width: 100% !important;
-    height: 100% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     margin: 0 !important;
 }
 
@@ -525,22 +506,22 @@ body {
 }
 
 .general-instructions-card .media-content {
-    text-align: center !important;
+    text-align: left !important;
     width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
 }
 
-.general-instructions-card .title.is-5 {
-    font-size: 0.85rem !important;
-    margin-bottom: 0 !important;
+.general-instructions-card .title.is-4 {
+    font-size: 1.05rem !important;
+    margin-bottom: 4px !important;
     text-align: center !important;
     line-height: 1.3 !important;
     font-weight: 600 !important;
     padding: 0 !important;
 }
 
-/* Mobile responsive styles for General Instructions buttons */
+/* Mobile responsive styles for General Instructions bilingual card */
 @media (max-width: 768px) {
     .general-instructions-columns {
         max-width: 100% !important;
@@ -550,37 +531,31 @@ body {
     }
 
     .general-instructions-columns .column {
-        max-width: 120px !important;
-        flex: 0 0 120px !important;
-        width: 120px !important;
-        margin: 0 5px !important;
-    }
-
-    .general-instructions-columns a {
-        width: 120px !important;
-        height: 120px !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        margin: 0 auto !important;
     }
 
     .general-instructions-card {
-        width: 120px !important;
-        height: 120px !important;
-        min-width: 120px !important;
-        min-height: 120px !important;
-        max-width: 120px !important;
-        max-height: 120px !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        min-width: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+        max-height: none !important;
     }
 
     .general-instructions-card .card-content {
-        min-height: 120px !important;
-        height: 120px !important;
-        width: 120px !important;
-        max-height: 120px !important;
-        padding: 8px !important;
+        min-height: auto !important;
+        height: auto !important;
+        width: 100% !important;
+        max-height: none !important;
+        padding: 14px !important;
     }
 
-    .general-instructions-card .title.is-5 {
-        font-size: 0.75rem !important;
-        line-height: 1.2 !important;
+    .general-instructions-card .title.is-4 {
+        font-size: 0.95rem !important;
+        line-height: 1.3 !important;
     }
 }
 
@@ -592,37 +567,31 @@ body {
     }
 
     .general-instructions-columns .column {
-        max-width: 110px !important;
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        margin: 0 3px !important;
-    }
-
-    .general-instructions-columns a {
-        width: 110px !important;
-        height: 110px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
     }
 
     .general-instructions-card {
-        width: 110px !important;
-        height: 110px !important;
-        min-width: 110px !important;
-        min-height: 110px !important;
-        max-width: 110px !important;
-        max-height: 110px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+        max-height: none !important;
     }
 
     .general-instructions-card .card-content {
-        min-height: 110px !important;
-        height: 110px !important;
-        width: 110px !important;
-        max-height: 110px !important;
-        padding: 6px !important;
+        min-height: auto !important;
+        height: auto !important;
+        width: 100% !important;
+        max-height: none !important;
+        padding: 12px !important;
     }
 
-    .general-instructions-card .title.is-5 {
-        font-size: 0.7rem !important;
-        line-height: 1.15 !important;
+    .general-instructions-card .title.is-4 {
+        font-size: 0.92rem !important;
+        line-height: 1.25 !important;
     }
 }
 
@@ -807,16 +776,11 @@ body {
     opacity: 1 !important;
 }
 
-.general-instructions-card .title.is-5 {
+.general-instructions-card .title.is-4:first-child {
     background: linear-gradient(135deg, #a86f32 0%, #d4a574 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    transition: all 0.3s ease !important;
-}
-
-.general-instructions-card:hover .title.is-5 {
-    transform: scale(1.05) !important;
 }
 
 /* Pulse animation for important cards */
@@ -988,4 +952,121 @@ body {
 
 .column .card:hover .card-content .title.is-4:first-child::after {
     width: 100%;
+}
+
+/* Bilingual program cards: Tamil + English on one card */
+.bilingual-program-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.bilingual-program-card .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+}
+
+.bilingual-program-card .media {
+    margin-bottom: 0 !important;
+}
+
+.lang-links {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.lang-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: 'Montserrat', 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    color: #fff !important;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.lang-btn.lang-ta {
+    background: linear-gradient(135deg, #8b5a2b 0%, #a86f32 100%);
+}
+
+.lang-btn.lang-en {
+    background: linear-gradient(135deg, #2c5f7c 0%, #3d7a9a 100%);
+}
+
+.lang-btn:hover,
+.lang-btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    outline: none;
+}
+
+.lang-btn:focus-visible {
+    outline: 3px solid #a86f32;
+    outline-offset: 2px;
+}
+
+.lang-btn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .bilingual-program-card .card-content {
+        padding: 14px !important;
+        gap: 10px;
+    }
+
+    .lang-links {
+        gap: 8px;
+        width: 100%;
+    }
+
+    .lang-btn {
+        min-height: 48px;
+        font-size: 1rem;
+        padding: 12px 10px;
+        border-radius: 12px;
+    }
+
+    .temple.programs .program-cards-grid .column {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .temple.programs .program-cards-grid .card {
+        width: 100%;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .lang-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .lang-btn {
+        width: 100%;
+        min-height: 48px;
+        font-size: 1.05rem;
+    }
+
+    .bilingual-program-card .card-content .title.is-4 {
+        font-size: 0.92rem !important;
+        word-break: break-word;
+    }
 }

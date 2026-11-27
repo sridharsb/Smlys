@@ -11,7 +11,8 @@ body {
     position: absolute;
     right: 1%;
     top: 5%;
-    width: 60%;
+    width: min(55%, 720px);
+    max-height: 90%;
     animation-name: floating;
     animation-duration: 3s;
     animation-iteration-count: infinite;
@@ -21,6 +22,19 @@ body {
     border-radius: 25px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating img,
+.floating-banner {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: min(85vh, 900px);
+    object-fit: cover;
+    border-radius: 25px;
 }
 
 .floating:hover {
@@ -458,6 +472,18 @@ a {
     background: linear-gradient(135deg, #a86f32 0%, #8b5a2b 50%, #6d4420 100%);
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+}
+
+.hero .hero-body {
+    position: relative;
+    z-index: 2;
+}
+
+.counter {
+    position: relative;
+    z-index: 5;
+    clear: both;
 }
 
 .hero::before {
@@ -765,9 +791,39 @@ a {
     }
 
     .floating {
-        width: 90%;
-        position: relative;
-        margin: 20px auto;
+        width: min(92%, 420px);
+        max-height: none;
+        position: relative !important;
+        right: auto;
+        top: auto;
+        margin: 10px auto 28px;
+        animation: none;
+        pointer-events: auto;
+        z-index: 0;
+    }
+
+    .floating img,
+    .floating-banner {
+        max-height: 320px;
+        object-fit: cover;
+    }
+
+    .hero.is-fullheight {
+        min-height: auto !important;
+        height: auto !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero .hero-body {
+        flex: 0 0 auto;
+        padding-top: 2.5rem;
+        padding-bottom: 1rem;
+    }
+
+    .counter {
+        padding-top: 40px !important;
+        margin-top: 0 !important;
     }
     
     .top_nav {
