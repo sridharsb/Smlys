@@ -269,3 +269,33 @@ if (document.readyState === 'loading') {
     initDynamicCounters();
 }
 
+// ========== WHATSAPP BOOK / ENQUIRE (Balaji) ==========
+(function initWhatsAppEnquire() {
+    const WHATSAPP_NUMBER = '919445704867';
+    const message = encodeURIComponent(
+        'Namaste, I would like to enquire / book a yathra with Sri Mahalakshmi Yathra Service.'
+    );
+    const href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
+
+    function mount() {
+        if (document.querySelector('.whatsapp-fab')) return;
+
+        const fab = document.createElement('a');
+        fab.className = 'whatsapp-fab';
+        fab.href = href;
+        fab.target = '_blank';
+        fab.rel = 'noopener noreferrer';
+        fab.setAttribute('aria-label', 'Book or Enquire on WhatsApp');
+        fab.innerHTML =
+            '<i class="fa fa-whatsapp" aria-hidden="true"></i>' +
+            '<span class="whatsapp-fab-label">Book / Enquire</span>';
+        document.body.appendChild(fab);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mount);
+    } else {
+        mount();
+    }
+})();
+

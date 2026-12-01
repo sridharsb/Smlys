@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Enquiries admin | SMLYS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="firebase.js" defer></script>
+</head>
+<body>
+  <div class="admin-panel">
+    <h1 class="title is-3">Enquiry inbox</h1>
+    <p>Book Now submissions are stored online in <strong>Formspree</strong> (form <code>xbjpwkky</code>). Log in at
+      <a href="https://formspree.io/forms" target="_blank" rel="noopener">formspree.io/forms</a> to read and export them.</p>
+    <p>Optional second copy: enable Firebase in <code>firebase-config.js</code>. When enabled, recent Firebase rows appear below.</p>
+    <hr>
+    <div id="firebase-enquiries">
+      <p id="fb-status">Checking Firebase…</p>
+      <ul id="fb-list"></ul>
+    </div>
+    <p style="margin-top:2rem;"><a href="index.html">← Back to site</a></p>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var status = document.getElementById('fb-status');
+      var list = document.getElementById('fb-list');
+      var cfg = window.SMYLS_FIREBASE_CONFIG;
+      if (!cfg || !cfg.enabled) {
+        status.textContent = 'Firebase is not enabled. Formspree remains your primary free inbox.';
+        return;
+      }
+      try {
+        var db = firebase.database();
+        db.ref('enquiries').limitToLast(50).once('value').then(function (snap) {
+          var data = snap.val();
+          if (!data) {
+            status.textContent = 'No Firebase enquiries yet.';
+            return;
+          }
+          status.textContent = 'Latest Firebase enquiries:';
+          Object.keys(data).reverse().forEach(function (key) {
+            var e = data[key];
+            var li = document.createElement('li');
+            li.textContent = (e.createdAt || '') + ' — ' + (e.Name || '') + ' / ' + (e.Phone || '') + ' / ' + (e.Program || '');
+            list.appendChild(li);
+          });
+        }).catch(function () {
+          status.textContent = 'Could not read Firebase (check rules / config).';
+        });
+      } catch (err) {
+        status.textContent = 'Firebase SDK not ready.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,98 +1,124 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-<html>
-    
-    <head>
-    <title>Yathra</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css"> 
-            <link rel="stylesheet" href="style_bookNow.css"> 
-        
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Now | Sri Mahalakshmi Yathra Service</title>
+  <meta name="description" content="Book or enquire for pilgrimage yathras from Chennai. WhatsApp +91 9445704867. GPay 9444406957.">
+  <meta property="og:title" content="Book Now | Sri Mahalakshmi Yathra Service">
+  <meta property="og:description" content="Register for upcoming yathras. Tamil & English support.">
+  <meta property="og:image" content="https://mahalakshmiyathra.com/banner_bg.jpg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style_bookNow.css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="programs-data.js" defer></script>
+  <script src="modern-features.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="firebase.js" defer></script>
+  <script src="enquiries.js" defer></script>
+</head>
+<body>
+  <div class="top_nav">
+    <a href="index.html" class="brand-link"><img src="smlys-logo.png" alt="SMLYS" class="site-logo"><span class="brand_name">SMLYS</span></a>
+    <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="top_menu" id="top_menu">
+      <ul class="menu_ul">
+        <li class="menu_li"><a class="menu_link" href="index.html">Home</a></li>
+        <li class="menu_li"><a class="menu_link" href="programs.html">Programs</a></li>
+        <li class="menu_li"><a class="menu_link" href="BookNow.html">Book Now</a></li>
+        <li class="menu_li"><a class="menu_link" href="gallery.html">Gallery</a></li>
+        <li class="menu_li"><a class="menu_link" href="aboutUs.html">About us</a></li>
+      </ul>
+    </div>
+  </div>
 
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto&display=swap" rel="stylesheet">
-   
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<!--    social Links    -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <script src="modern-features.js" defer></script>
-    </head>
-    <body>
-    
-        <div class = "top_nav">
-            
-            <a href = 'index.html' style="color: black"><p class="brand_name"> Smlys</p></a>
-            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="top_menu" id="top_menu">
-            
-                <ul class = "menu_ul" >
-                  <li class="menu_li"><a class = "menu_link" href="index.html">Home</a></li>
-                  <li class="menu_li"><a class = "menu_link" href="programs.html">Programs</a></li>
-                  <li class="menu_li"><a class = "menu_link" href="BookNow.html">Book Now</a></li>
-                  <li class="menu_li"><a class = "menu_link" href="aboutUs.html">About us</a></li>
-                    
-                </ul>
-                
-            </div>
-            
-            
-        </div>
-        
-        
-        <hr style="border:00.5px solid gray">
-            
-        
-        
-        <div class="book_h">
-                <p class="book_p">Booking Details</p>
-        </div>
-        <form action="https://formspree.io/f/xbjpwkky" method="POST">
-        <div class="b_details">
-        <label>
-            <input class = 'field name' name = 'Name' type="text" placeholder="Name *">
-            </label>
-            <textarea  class = 'field pilgrimsCount' name = 'Pilgrims Count' rows="3" cols="50" placeholder="Name of the Pilgrims( with age and gender ) Eg: Name M/F Age *"></textarea>
-            
-            <input class = 'field address' name = 'Address' type="text" placeholder="Address *">
-            
-            <input class = 'field phone' name = 'Phone' type="text" placeholder="Phone *">
-            
-            <input class = 'field email' name = 'Email' type="text" placeholder="Email *">
-            
-            <textarea  class = 'field message' name = 'Message' rows="3" cols="50" placeholder="Message"></textarea>
-            
-            <input class = 'field payment' name = 'Payment' type="text" placeholder="(Advance if paid)">
+  <hr style="border: 0.5px solid gray">
 
-            <button class = 'field submit_btn' type="submit"  >Send</button>
+  <div class="book_h">
+    <p class="book_p">Booking Details</p>
+    <p class="has-text-centered" style="padding: 0 1rem 1rem; color: #555;">Fill the form or WhatsApp us · <span lang="ta">படிவம் அல்லது வாட்ஸ்அப்</span></p>
+  </div>
 
+  <form id="booking-form" action="https://formspree.io/f/xbjpwkky" method="POST">
+    <div class="b_details">
+      <select class="field program-select" name="Program" id="program-select" required>
+        <option value="">Select Yathra / Program *</option>
+      </select>
 
-        </div>
-        </form>
+      <label>
+        <input class="field name" name="Name" type="text" placeholder="Name *" required>
+      </label>
+      <textarea class="field pilgrimsCount" name="Pilgrims Count" rows="3" cols="50" placeholder="Name of the Pilgrims (with age and gender) Eg: Name M/F Age *"></textarea>
+      <input class="field address" name="Address" type="text" placeholder="Address *">
+      <input class="field phone" name="Phone" type="text" placeholder="Phone *" required>
+      <input class="field email" name="Email" type="email" placeholder="Email">
+      <textarea class="field message" name="Message" rows="3" cols="50" placeholder="Message"></textarea>
+      <input class="field payment" name="Payment" type="text" placeholder="(Advance if paid — GPay 9444406957)">
 
-         
+      <button class="field submit_btn" type="submit">Send</button>
 
-            <!-- footer -->
-      <section class="footer">
-        <p class="title is-4"  style="text-align: center; font-family: 'Roboto', sans-serif;">Sri Mahalakshmi Yatra Service</p>
-        <p class="subtitle is-5" style=" text-align: center; padding: 10px 0 0 0 ; " >Propx: S.Jayalakshmi: +91 94444 06957</p>
-        <p  style="text-align: center;">NO.1, YUSUF LANE, ARUNACHALAM STREET,<br> Opp: Kalaivanar Arangam <br>CHEPAUK CHENNAI, TAMIL NADU 600005, INDIA </p>
-    
-        <div  style="text-align: center; padding: 10px;">
-         Office: 044 28516845, 044-28516957, +91 9444903845 <br>S.C. Saravana Kumar: +91 9444605141,   S.C. Balaji: +91 9445704867		
-        </div>
+      <a id="book-whatsapp-btn" class="book-whatsapp-btn" href="https://wa.me/919445704867" target="_blank" rel="noopener noreferrer">
+        <i class="fa fa-whatsapp" aria-hidden="true"></i> Book / Enquire on WhatsApp
+      </a>
+      <p id="enquiry-status" class="enquiry-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
 
-        <p style="text-align: center; padding: 10px; font-size: 20px;"> srimahalakshmi.yathra@gmail.com</p>
-      
-        <hr class="section-break-5" />
-        <p style="text-align: center; padding: 10px; font-size: 20px;"> Copyright © 2019 SRIMAHALAKSHMI YATHRA - All  Rights Reserved.
+  <section class="footer">
+    <p class="title is-4" style="text-align: center; font-family: 'Roboto', sans-serif;">Sri Mahalakshmi Yathra Service</p>
+    <p class="subtitle is-5" style="text-align: center; padding: 10px 0 0 0;">Propx: S.Jayalakshmi: +91 94444 06957</p>
+    <p style="text-align: center;">NO.1, YUSUF LANE, ARUNACHALAM STREET,<br> Opp: Kalaivanar Arangam <br>CHEPAUK CHENNAI, TAMIL NADU 600005, INDIA</p>
+    <div style="text-align: center; padding: 10px;">
+      Office: 044 28516845, 044-28516957, +91 9444903845<br>
+      S.C. Saravana Kumar: +91 9444605141 · S.C. Balaji: +91 9445704867
+    </div>
+    <p class="footer-payment">GPay: 9444406957 · GSTIN: 33AREPJ0855H1Z1<br>
+      City Union Bank · Current A/C 510909010034838 · IFSC CIUB0000038</p>
+    <p class="footer-whatsapp"><a href="https://wa.me/919445704867" target="_blank" rel="noopener noreferrer">WhatsApp Book / Enquire: +91 9445704867</a></p>
+    <p style="text-align: center; padding: 10px; font-size: 20px;">srimahalakshmi.yathra@gmail.com</p>
+    <hr class="section-break-5" />
+    <p style="text-align: center; padding: 10px; font-size: 20px;">Copyright © 2019 SRIMAHALAKSHMI YATHRA - All Rights Reserved.</p>
+  </section>
 
-        </p>
-      </section>   
-                <script src="booknow.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var select = document.getElementById('program-select');
+      var waBtn = document.getElementById('book-whatsapp-btn');
+      if (!select || !window.SMYLS_getUpcomingPrograms) return;
 
-    </body>
+      var programs = window.SMYLS_getUpcomingPrograms();
+      programs.forEach(function (p) {
+        var opt = document.createElement('option');
+        opt.value = p.name + ' - ' + p.dates;
+        opt.textContent = p.name + ' (' + p.dates + ')';
+        select.appendChild(opt);
+      });
+
+      function syncWhatsApp() {
+        var value = select.value || 'a yathra';
+        if (waBtn) waBtn.href = window.SMYLS_whatsappForProgram(value);
+      }
+      select.addEventListener('change', syncWhatsApp);
+      syncWhatsApp();
+
+      var params = new URLSearchParams(window.location.search);
+      var pre = params.get('program');
+      if (pre) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.indexOf(pre) !== -1) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+        syncWhatsApp();
+      }
+    });
+  </script>
+</body>
 </html>

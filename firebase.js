@@ -1,24 +1,29 @@
-var database = firebase.database();
-
-// Subscription Mail Part
-// #######################################
-function pushEmail(){
-    var email = document.getElementById("email").value;
-
-    writeUserData('Subscription' ,email );
-    alert('You have been successfully Subscribed!');
-}
-
-function writeUserData(userId,  email) {
-    // firebase.database().ref('users/' + userId).set({
-     
-    //   email: email,
-     
-    // });
-
-    var ref = database.ref('Subscriber');
-    ref.push({
-        email : email
-    })
-}
-// ########################################
+/**
+ * Initialize Firebase when config is enabled (free Spark plan).
+ * Enquiries are written under /enquiries by enquiries.js
+ */
+(function () {
+  var cfg = window.SMYLS_FIREBASE_CONFIG;
+  if (!cfg || !cfg.enabled) {
+    return;
+  }
+  if (typeof firebase === 'undefined') {
+    console.warn('Firebase SDK not loaded');
+    return;
+  }
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: cfg.apiKey,
+        authDomain: cfg.authDomain,
+        databaseURL: cfg.databaseURL,
+        projectId: cfg.projectId,
+        storageBucket: cfg.storageBucket,
+        messagingSenderId: cfg.messagingSenderId,
+        appId: cfg.appId
+      });
+    }
+  } catch (e) {
+    console.warn('Firebase init failed', e);
+  }
+})();

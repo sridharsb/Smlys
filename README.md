@@ -1,91 +1,46 @@
 # Sri Mahalakshmi Yathra Service Website
 
-This is a static website for Sri Mahalakshmi Yathra Service - a pilgrimage and travel service provider in South India.
+Static site for Sri Mahalakshmi Yathra Service (SMLYS) — pilgrimage tours from Chepauk, Chennai since 1967.
 
-## Project Structure
+Live: [mahalakshmiyathra.com](https://mahalakshmiyathra.com)
 
-- `index.html` - Main homepage
-- `aboutUs.html` - About us page
-- `programs.html` - Programs/tours page
-- `BookNow.html` - Booking form page
-- `gallery.html` - Photo gallery
-- `style.css`, `style_about.css`, `style_bookNow.css`, `programs_style.css` - Stylesheets
-- `script.js`, `script_aboutUs.js`, `script_programs.js`, `booknow.js` - JavaScript files
-- Various image files for the gallery and content
+## Pages
 
-## Setup Instructions
+| File | Purpose |
+|------|---------|
+| `index.html` | Home — hero, next 3 yathras, achievements, services, testimonials, FAQ, gallery preview, map |
+| `programs.html` | Full program cards + bilingual PDFs |
+| `BookNow.html` | Booking form (program dropdown) + WhatsApp |
+| `gallery.html` | Photo slideshow |
+| `aboutUs.html` | Background, destinations, office map |
+| `enquiries-admin.html` | How to view Formspree / Firebase enquiries (`noindex`) |
 
-### Option 1: Using Python HTTP Server (Recommended)
+## Key scripts
 
-1. Navigate to the project directory:
-   ```bash
-   cd Smlys
-   ```
+- `programs-data.js` — shared upcoming trips (home + Book Now)
+- `home.js` — renders next yathras on the home page
+- `enquiries.js` — saves Book Now to Formspree (+ optional Firebase)
+- `modern-features.js` — WhatsApp FAB, animations, mobile menu
+- `firebase-config.js` — optional free Firebase Realtime Database
 
-2. Start a local server:
-   ```bash
-   # Python 3
-   python -m http.server 8000
-   
-   # Python 2
-   python -m SimpleHTTPServer 8000
-   ```
+## Local preview
 
-3. Open your browser and visit:
-   ```
-   http://localhost:8000
-   ```
+```bash
+cd Smlys
+python -m http.server 8000
+```
 
-### Option 2: Using Node.js http-server
+Open `http://localhost:8000`
 
-1. Install http-server globally (if not already installed):
-   ```bash
-   npm install -g http-server
-   ```
+## Contacts (keep in sync with Google Business Profile)
 
-2. Navigate to the project directory and run:
-   ```bash
-   cd Smlys
-   http-server -p 8000
-   ```
-
-3. Open your browser and visit:
-   ```
-   http://localhost:8000
-   ```
-
-### Option 3: Using VS Code Live Server
-
-1. Install the "Live Server" extension in VS Code
-2. Right-click on `index.html` and select "Open with Live Server"
-
-### Option 4: Direct File Opening
-
-Simply open `index.html` in your web browser (note: some features may not work due to CORS restrictions when opening files directly).
-
-## Features
-
-- **Homepage**: Landing page with service overview
-- **Programs**: List of available pilgrimage tours
-- **Book Now**: Contact form for booking (uses Formspree)
-- **About Us**: Information about the organization
-- **Photo Gallery**: Slideshow of pilgrimage photos
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS & jQuery)
-- Bulma CSS Framework (via CDN)
-- Font Awesome Icons (via CDN)
-- Formspree (for form submissions)
+- WhatsApp Book / Enquire: **+91 9445704867**
+- GPay: **9444406957**
+- GSTIN: **33AREPJ0855H1Z1**
+- Bank: City Union Bank · A/C **510909010034838** · IFSC **CIUB0000038**
+- Enquiries inbox: [Formspree](https://formspree.io/forms) form `xbjpwkky`
 
 ## Notes
 
-- The website uses external CDN resources, so an internet connection is required for full functionality
-- Form submissions are handled by Formspree service
-- Firebase integration exists in `firebase.js` but appears to be unused in the current implementation
-
-## Website
-
-Live website: [mahalakshmiyathra.com](https://mahalakshmiyathra.com)
+- Do not push until you have reviewed locally (per your request).
+- After editing trips, update both `programs.html` and `programs-data.js`.
