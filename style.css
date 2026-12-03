@@ -725,7 +725,7 @@ a {
     }
 }
 
-/* ========== HOME PAGE (2026 redesign) ========== */
+/* ========== HOME PAGE — one fluid layout (phone + desktop) ========== */
 .brand-link {
     display: inline-flex;
     align-items: center;
@@ -735,8 +735,8 @@ a {
 }
 
 .site-logo {
-    width: 44px;
-    height: 44px;
+    width: clamp(36px, 5vw, 48px);
+    height: clamp(36px, 5vw, 48px);
     border-radius: 50%;
     object-fit: cover;
     flex-shrink: 0;
@@ -758,35 +758,43 @@ a {
     background: linear-gradient(135deg, #a86f32 0%, #8b5a2b 50%, #6d4420 100%) !important;
     min-height: auto !important;
     height: auto !important;
-    padding: 1.5rem 0 2rem;
+    padding: clamp(1rem, 3vw, 2.75rem) 0 clamp(1.25rem, 3.5vw, 3rem);
     overflow: hidden;
     position: relative;
     z-index: 1;
 }
 
 .home-hero-body {
-    padding: 1.5rem 1rem !important;
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(0.85rem, 3vw, 1.5rem) !important;
 }
 
+/* Same centered stack on phone and desktop */
 .home-hero-grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
     align-items: center;
-    max-width: 1100px;
+    justify-items: center;
+    text-align: center;
+    max-width: 920px;
     margin: 0 auto;
+}
+
+.home-hero-copy {
+    width: 100%;
+    max-width: 720px;
 }
 
 .home-eyebrow {
     color: rgba(255, 255, 255, 0.85);
-    font-size: 0.95rem;
+    font-size: clamp(0.88rem, 1.6vw, 1.05rem);
     margin-bottom: 0.5rem;
     letter-spacing: 0.02em;
 }
 
 .home-hero-title {
     color: #fff !important;
-    font-size: clamp(2rem, 4.5vw, 3rem) !important;
+    font-size: clamp(1.7rem, 4.2vw, 3.1rem) !important;
     font-family: 'PT Sans', sans-serif !important;
     line-height: 1.15 !important;
     margin-bottom: 0.5rem !important;
@@ -795,36 +803,39 @@ a {
 .home-hero-sub {
     color: #fff !important;
     font-family: 'Kaushan Script', cursive !important;
+    font-size: clamp(1.1rem, 2.4vw, 1.65rem) !important;
     margin-bottom: 0.35rem !important;
 }
 
 .home-hero-ta {
     color: rgba(255, 255, 255, 0.9);
     margin-bottom: 1.1rem;
-    font-size: 1rem;
+    font-size: clamp(0.92rem, 1.8vw, 1.1rem);
 }
 
 .home-hero-cta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    justify-content: center;
 }
 
 .home-cta-btn {
     border-radius: 40px !important;
-    padding: 0.95rem 1.75rem !important;
+    padding: clamp(0.8rem, 1.5vw, 1rem) clamp(1.2rem, 2.5vw, 1.85rem) !important;
     margin: 0 !important;
     width: auto !important;
-    max-width: none !important;
+    min-width: min(100%, 200px);
+    max-width: 280px !important;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
 }
 
-/* Hero banner — NEVER absolute; stays inside hero */
 .home-hero-image {
     position: relative !important;
     right: auto !important;
     top: auto !important;
     width: 100%;
-    max-width: 460px;
+    max-width: min(560px, 92vw);
     margin: 0 auto;
     z-index: 1;
     animation: none !important;
@@ -836,9 +847,9 @@ a {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 380px;
+    max-height: clamp(210px, 38vw, 420px);
     object-fit: cover;
-    border-radius: 18px;
+    border-radius: clamp(12px, 2vw, 18px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
@@ -853,18 +864,20 @@ a {
 }
 
 .home-section {
-    padding: 2.25rem 1.25rem;
+    padding: clamp(1.6rem, 4vw, 3rem) clamp(0.9rem, 3vw, 1.75rem);
 }
 
 .section-heading {
-    margin-bottom: 0.35rem !important;
+    margin-bottom: 0.4rem !important;
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem) !important;
 }
 
 .section-lead {
     margin: 0 auto 1.25rem;
-    max-width: 640px;
+    max-width: 680px;
     color: #555;
-    font-size: 0.95rem;
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    line-height: 1.5;
 }
 
 .section-cta {
@@ -872,18 +885,18 @@ a {
 }
 
 .counter-compact {
-    padding: 2rem 1.25rem !important;
+    padding: clamp(1.4rem, 3.5vw, 2.75rem) clamp(0.9rem, 3vw, 1.75rem) !important;
     margin: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
 }
 
 .counter-compact .text_achievements.compact-copy {
-    max-width: 640px;
-    margin: 0 auto 1rem;
+    max-width: 720px;
+    margin: 0 auto 1.15rem;
     padding: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: clamp(0.9rem, 1.55vw, 1.08rem);
+    line-height: 1.55;
     color: #555;
     background: none;
     box-shadow: none;
@@ -891,8 +904,26 @@ a {
     border-radius: 0;
 }
 
+.counter-compact .columns_loc {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .counter-compact .columns_loc .Count {
-    font-size: 2.6rem !important;
+    font-size: clamp(2rem, 4vw, 3rem) !important;
+}
+
+.upcoming-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: clamp(12px, 2vw, 20px);
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.upcoming-item {
+    min-width: 0;
 }
 
 .upcoming-card {
@@ -902,7 +933,7 @@ a {
 }
 
 .upcoming-card .card-image {
-    height: 180px;
+    height: clamp(160px, 22vw, 200px);
 }
 
 .upcoming-dates {
@@ -914,7 +945,7 @@ a {
 .upcoming-places,
 .upcoming-includes,
 .upcoming-register {
-    font-size: 0.92rem;
+    font-size: clamp(0.88rem, 1.4vw, 0.98rem);
     line-height: 1.4;
     margin-bottom: 0.4rem;
     color: #444;
@@ -925,6 +956,12 @@ a {
     gap: 8px;
     flex-wrap: wrap;
     margin-top: 0.75rem;
+}
+
+.upcoming-actions .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
 }
 
 .upcoming-wa {
@@ -950,7 +987,7 @@ a {
     border: 1px solid #ead9c4;
     border-radius: 12px;
     margin-bottom: 10px;
-    padding: 0.85rem 1rem;
+    padding: clamp(0.75rem, 1.5vw, 1rem) clamp(0.85rem, 1.8vw, 1.15rem);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
@@ -959,6 +996,8 @@ a {
     font-weight: 700;
     color: #5c3a1a;
     list-style: none;
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    padding-right: 1.25rem;
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -983,30 +1022,30 @@ a {
 
 .gallery-preview-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    max-width: 1000px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 1.5vw, 14px);
+    max-width: 920px;
     margin: 0 auto;
 }
 
 .gallery-preview-grid img {
     width: 100%;
-    height: 160px;
+    height: clamp(120px, 22vw, 200px);
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: clamp(10px, 1.5vw, 14px);
 }
 
 .map-embed {
-    max-width: 900px;
+    max-width: 920px;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: clamp(12px, 2vw, 16px);
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
 .map-embed iframe {
     width: 100%;
-    height: 320px;
+    height: clamp(220px, 36vw, 360px);
     border: 0;
     display: block;
 }
@@ -1017,23 +1056,23 @@ a {
     padding: 0 1rem 3rem;
 }
 
-/* Compact services + testimonials (page bottom) */
 .service-compact {
-    padding: 1.75rem 1rem 1rem !important;
+    padding: clamp(1.4rem, 3vw, 2.25rem) clamp(0.9rem, 3vw, 1.5rem) clamp(1rem, 2vw, 1.5rem) !important;
     background: #faf7f2;
 }
 
 .service-compact-title {
     margin-bottom: 0.75rem !important;
     padding: 0 !important;
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem) !important;
 }
 
 .services-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 14px;
-    max-width: 720px;
+    gap: clamp(8px, 1.5vw, 14px);
+    max-width: 760px;
     margin: 0 auto;
 }
 
@@ -1041,42 +1080,42 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: clamp(7px, 1.2vw, 10px) clamp(12px, 2vw, 16px);
     background: #fff;
     border-radius: 999px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: clamp(0.88rem, 1.4vw, 1rem);
     color: #5c3a1a;
 }
 
 .service-chip img {
-    width: 36px;
-    height: 36px;
+    width: clamp(28px, 4vw, 36px);
+    height: clamp(28px, 4vw, 36px);
     object-fit: contain;
 }
 
 .comment-compact {
-    padding: 1.25rem 1rem 2rem !important;
+    padding: clamp(1.2rem, 3vw, 2rem) clamp(0.9rem, 3vw, 1.5rem) clamp(1.6rem, 3.5vw, 2.5rem) !important;
     background: #fff;
 }
 
 .testimonials-compact {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: clamp(8px, 1.5vw, 14px);
     max-width: 960px;
     margin: 0.75rem auto 0;
 }
 
 .testimonials-compact blockquote {
     margin: 0;
-    padding: 0.85rem 1rem;
+    padding: clamp(0.85rem, 1.5vw, 1.1rem) clamp(1rem, 1.8vw, 1.2rem);
     background: #faf7f2;
     border-radius: 12px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    font-size: 0.92rem;
-    line-height: 1.4;
+    font-size: clamp(0.9rem, 1.4vw, 1rem);
+    line-height: 1.45;
     color: #444;
 }
 
@@ -1084,178 +1123,21 @@ a {
     display: block;
     margin-top: 0.45rem;
     font-style: normal;
-    font-size: 0.82rem;
+    font-size: clamp(0.8rem, 1.2vw, 0.88rem);
     color: #a86f32;
     font-weight: 600;
 }
 
-@media (max-width: 900px) {
-    .home-hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 1.1rem;
-    }
+.footer-payment,
+.footer-whatsapp {
+    word-break: break-word;
+}
 
-    .home-hero-cta {
-        justify-content: center;
-    }
-
-    .home-hero-image {
-        max-width: 420px;
-    }
-
-    .home-banner-img {
-        max-height: 280px;
-    }
-
-    .gallery-preview-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.book-whatsapp-btn {
+    max-width: min(420px, 100%);
 }
 
 @media (max-width: 768px) {
-    .home-hero {
-        padding: 0.5rem 0 1rem;
-    }
-
-    .home-hero-body {
-        padding: 1rem 0.85rem !important;
-    }
-
-    .home-hero-title {
-        font-size: clamp(1.65rem, 7vw, 2.15rem) !important;
-    }
-
-    .home-hero-sub {
-        font-size: 1.15rem !important;
-    }
-
-    .home-hero-ta {
-        font-size: 0.92rem;
-        margin-bottom: 0.9rem;
-    }
-
-    .home-cta-btn {
-        width: 100% !important;
-        max-width: 300px !important;
-        padding: 0.85rem 1.25rem !important;
-        font-size: 1rem !important;
-    }
-
-    .home-banner-img {
-        max-height: 220px;
-        border-radius: 14px;
-    }
-
-    .home-section {
-        padding: 1.6rem 0.9rem;
-    }
-
-    .section-heading {
-        font-size: 1.45rem !important;
-    }
-
-    .section-lead,
-    .counter-compact .text_achievements.compact-copy {
-        font-size: 0.9rem;
-        line-height: 1.45;
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
-    }
-
-    .counter-compact {
-        padding: 1.4rem 0.9rem !important;
-    }
-
-    .counter-compact .columns_loc .Count {
-        font-size: 2.1rem !important;
-    }
-
-    .upcoming-grid {
-        display: flex !important;
-        flex-direction: column;
-    }
-
-    .upcoming-card .card-image {
-        height: 160px;
-    }
-
-    .upcoming-actions {
-        gap: 8px;
-    }
-
-    .upcoming-actions .button {
-        flex: 1 1 auto;
-        min-width: 0;
-        justify-content: center;
-    }
-
-    .faq-item {
-        padding: 0.75rem 0.85rem;
-    }
-
-    .faq-item summary {
-        font-size: 0.95rem;
-        padding-right: 1.25rem;
-    }
-
-    .gallery-preview-grid {
-        gap: 8px;
-    }
-
-    .gallery-preview-grid img {
-        height: 120px;
-        border-radius: 10px;
-    }
-
-    .map-embed {
-        border-radius: 12px;
-    }
-
-    .map-embed iframe {
-        height: 240px;
-    }
-
-    .services-row {
-        gap: 8px 10px;
-    }
-
-    .service-chip {
-        font-size: 0.88rem;
-        padding: 7px 12px;
-    }
-
-    .service-chip img {
-        width: 28px;
-        height: 28px;
-    }
-
-    .testimonials-compact {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .footer-payment,
-    .footer-whatsapp {
-        font-size: 0.9rem;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-        word-break: break-word;
-    }
-
-    .book-whatsapp-btn {
-        max-width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-        font-size: 0.95rem;
-        padding: 12px 14px;
-    }
-
-    .site-logo {
-        width: 36px;
-        height: 36px;
-    }
-
     .whatsapp-fab {
         bottom: 88px;
         right: 12px;
@@ -1264,6 +1146,12 @@ a {
     .back-to-top {
         bottom: 18px;
         right: 12px;
+    }
+
+    .mobile-menu-toggle {
+        right: 12px;
+        top: 12px;
+        padding: 8px;
     }
 }
 
@@ -1697,38 +1585,9 @@ a {
         font-size: 0.9rem !important;
     }
 
-    .home-hero-title {
-        font-size: 1.55rem !important;
-    }
-
-    .home-hero-sub {
-        font-size: 1.05rem !important;
-    }
-
     .home-cta-btn {
+        width: 100% !important;
         max-width: 100% !important;
-        font-size: 0.95rem !important;
-        padding: 0.8rem 1rem !important;
-    }
-
-    .home-banner-img {
-        max-height: 190px;
-    }
-
-    .section-heading {
-        font-size: 1.3rem !important;
-    }
-
-    .counter-compact .columns_loc .Count {
-        font-size: 1.85rem !important;
-    }
-
-    .gallery-preview-grid img {
-        height: 100px;
-    }
-
-    .map-embed iframe {
-        height: 210px;
     }
 
     .card-image {
@@ -1790,12 +1649,6 @@ a {
     .columns .column {
         padding: 3px !important;
         margin-bottom: 10px;
-    }
-
-    .mobile-menu-toggle {
-        right: 12px;
-        top: 12px;
-        padding: 8px;
     }
 }
 

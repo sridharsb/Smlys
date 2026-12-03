@@ -16,112 +16,72 @@
     padding: 0px 30px;
 }
 
-.field {
-    padding: 0px 10px;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 20px;
-    width: 50%;
-    line-height: 45px;
-    
-    border: 1.5px solid #F2F2F2;
-    margin: 10px 0px;
-   
+.book_p {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.3;
+    padding: 0 12px;
 }
 
+.b_details {
+    padding: 0 clamp(8px, 3vw, 30px);
+    max-width: 640px;
+    margin: 0 auto;
+}
 
-.submit_btn {
-    
+.field,
+.program-select,
+.submit_btn,
+.book-whatsapp-btn {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+}
+
+.field {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 12px;
     font-family: 'Open Sans', sans-serif;
-    font-size: 25px;
-    color: white;
-    background: gray;
-    border: 2px solid gray;
-    line-height: 50px;
-    margin-bottom: 50px;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.4;
+    min-height: 44px;
+    border: 1.5px solid #F2F2F2;
+}
+
+textarea.field {
+    min-height: 96px;
 }
 
 .program-select {
     display: block;
     margin: 10px auto;
-    width: 50%;
-    max-width: 520px;
     padding: 10px 12px;
     font-family: 'Open Sans', sans-serif;
-    font-size: 18px;
+    font-size: clamp(15px, 2vw, 18px);
     line-height: 1.4;
+    min-height: 44px;
     border: 1.5px solid #F2F2F2;
     border-radius: 6px;
     background: #fff;
     color: #333;
-    box-sizing: border-box;
 }
 
-.field,
 .submit_btn {
-    box-sizing: border-box;
-    max-width: 100%;
+    display: block;
+    margin: 10px auto 24px;
+    padding: 12px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(16px, 2.2vw, 20px);
+    line-height: 1.2;
+    min-height: 48px;
+    color: white;
+    background: gray;
+    border: 2px solid gray;
 }
 
-/* Mobile responsive styles */
-@media (max-width: 768px) {
-    .book_p {
-        font-size: 1.45rem !important;
-        padding: 0 12px;
-        line-height: 1.3;
-    }
-
-    .b_details {
-        padding: 0 12px !important;
-    }
-
-    .field,
-    .program-select {
-        width: 100% !important;
-        max-width: 100% !important;
-        font-size: 16px !important;
-        line-height: 1.4 !important;
-        padding: 10px 12px !important;
-        min-height: 44px;
-    }
-
-    textarea.field {
-        min-height: 96px;
-        line-height: 1.4 !important;
-    }
-
-    .submit_btn {
-        font-size: 17px !important;
-        line-height: 1.2 !important;
-        width: 100% !important;
-        margin-bottom: 18px !important;
-        padding: 12px !important;
-        min-height: 48px;
-    }
-
-    .book-whatsapp-btn {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 480px) {
-    .book_p {
-        font-size: 1.2rem !important;
-    }
-
-    .b_details {
-        padding: 0 8px !important;
-    }
-
-    .field,
-    .program-select {
-        font-size: 15px !important;
-        padding: 9px 10px !important;
-    }
-
-    .submit_btn {
-        font-size: 16px !important;
-        padding: 11px !important;
-    }
+.book-whatsapp-btn {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
 }
 

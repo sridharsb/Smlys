@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const upcoming = window.SMYLS_getUpcomingPrograms(3);
   if (!upcoming.length) {
     host.innerHTML =
-      '<div class="column"><p class="has-text-centered">New programs will be announced soon. WhatsApp us to enquire.</p></div>';
+      '<p class="has-text-centered">New programs will be announced soon. WhatsApp us to enquire.</p>';
     return;
   }
 
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .map((p) => {
       const wa = window.SMYLS_whatsappForProgram(p.name + ' (' + p.dates + ')');
       return (
-        '<div class="column">' +
+        '<div class="upcoming-item">' +
         '<div class="card upcoming-card">' +
         '<div class="card-image"><figure class="image"><img src="' +
         p.image +
