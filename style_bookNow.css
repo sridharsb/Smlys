@@ -1,28 +1,18 @@
-.book_h{
+.book_h {
     position: relative;
-    
-}
-
-.book_p{
-    position: relative;
-    text-align: center;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 35px;
-   
-}
-
-.b_details {
-    text-align: center;
-    padding: 0px 30px;
 }
 
 .book_p {
+    position: relative;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
     font-size: clamp(1.25rem, 3vw, 2rem);
     line-height: 1.3;
     padding: 0 12px;
 }
 
 .b_details {
+    text-align: center;
     padding: 0 clamp(8px, 3vw, 30px);
     max-width: 640px;
     margin: 0 auto;
@@ -84,4 +74,3 @@ textarea.field {
     margin-left: auto;
     margin-right: auto;
 }
-
