@@ -4,18 +4,6 @@
  */
 window.SMYLS_PROGRAMS = [
   {
-    id: 'andhra',
-    name: 'Andhra Pradesh Yathra',
-    nameTa: 'ஆந்திரப் பிரதேச யாத்திரை',
-    dates: '28.11.26 to 05.12.26',
-    endDate: '2026-12-05',
-    places: 'Srisailam, Vijayawada, Bhimavaram, Arasavalli, Simhachalam',
-    includes: 'Sleeper train, bus, food & stay as per itinerary · GST extra',
-    registerBy: 'Before departure',
-    href: 'https://drive.google.com/file/d/1mAXxYIRjQltZrm7YBHd_jAMCCSUW3OdN/view?usp=drivesdk',
-    image: './ANDHRA.jpg'
-  },
-  {
     id: 'kamakhya',
     name: 'Kamakhya Yathra',
     nameTa: 'காமாக்யா யாத்திரை',
